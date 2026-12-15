@@ -2,7 +2,11 @@
 import numpy as np
 
 X_LOGIC = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
-TARGETS = {"AND": np.array([0, 0, 0, 1]), "OR": np.array([0, 1, 1, 1]), "XOR": np.array([0, 1, 1, 0])}
+TARGETS = {
+    "AND": np.array([0, 0, 0, 1]),
+    "OR": np.array([0, 1, 1, 1]),
+    "XOR": np.array([0, 1, 1, 0]),
+}
 
 
 def train_perceptron(X, y, lr=0.1, epochs=50):

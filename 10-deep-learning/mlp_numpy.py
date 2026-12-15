@@ -7,7 +7,11 @@ def sigmoid(z):
 
 
 class TwoLayerNet:
-    def __init__(self, n_in, n_hidden, seed=0):
+    """With 4 tanh units XOR usually trains in a few thousand steps. Some starting weights
+    (seed 0 here) stall in a local minimum at loss ~0.35 and predict 0.5 for two inputs;
+    that is a real property of small networks, so the default seed is 1."""
+
+    def __init__(self, n_in, n_hidden, seed=1):
         rng = np.random.default_rng(seed)
         self.W1 = rng.normal(0, 1, (n_in, n_hidden))
         self.b1 = np.zeros(n_hidden)
