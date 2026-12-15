@@ -23,7 +23,10 @@ def dept_summary(df):
 
 
 def with_city_info(df):
-    cities = pd.DataFrame({"city": ["Bogura", "Rajshahi", "Dhaka"], "division": ["Rajshahi", "Rajshahi", "Dhaka"]})
+    cities = pd.DataFrame({
+        "city": ["Bogura", "Rajshahi", "Dhaka"],
+        "division": ["Rajshahi", "Rajshahi", "Dhaka"],
+    })
     return df.merge(cities, on="city", how="left")
 
 
