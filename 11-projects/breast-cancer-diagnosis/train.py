@@ -13,7 +13,12 @@ from sklearn.datasets import load_breast_cancer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report, recall_score, roc_auc_score
-from sklearn.model_selection import GridSearchCV, cross_val_predict, cross_val_score, train_test_split
+from sklearn.model_selection import (
+    GridSearchCV,
+    cross_val_predict,
+    cross_val_score,
+    train_test_split,
+)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -28,9 +33,14 @@ def load_data():
 
 def candidates():
     return {
-        "logistic": Pipeline([("scale", StandardScaler()), ("model", LogisticRegression(max_iter=5000))]),
-        "forest": Pipeline([("scale", StandardScaler()),
-                            ("model", RandomForestClassifier(n_estimators=300, random_state=SEED))]),
+        "logistic": Pipeline([
+            ("scale", StandardScaler()),
+            ("model", LogisticRegression(max_iter=5000)),
+        ]),
+        "forest": Pipeline([
+            ("scale", StandardScaler()),
+            ("model", RandomForestClassifier(n_estimators=300, random_state=SEED)),
+        ]),
     }
 
 
@@ -52,7 +62,8 @@ def run(out_dir="outputs"):
     best_name = max(cv_scores, key=cv_scores.get)
     grids = {"logistic": {"model__C": [0.01, 0.1, 1, 10]},
              "forest": {"model__max_depth": [None, 5, 10], "model__min_samples_leaf": [1, 3]}}
-    search = GridSearchCV(candidates()[best_name], grids[best_name], cv=5, scoring="roc_auc").fit(Xtr, ytr)
+    search = GridSearchCV(candidates()[best_name], grids[best_name], cv=5, scoring="roc_auc")
+    search.fit(Xtr, ytr)
     threshold = choose_threshold(search.best_estimator_, Xtr, ytr)
 
     proba = search.predict_proba(Xte)[:, 1]
