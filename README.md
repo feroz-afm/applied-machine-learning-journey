@@ -1,88 +1,28 @@
 # Applied Machine Learning Journey
- 
-Welcome to **Applied Machine Learning Journey**, a structured repository that documents my learning path in Machine Learning, Data Science, and Artificial Intelligence through practical implementation and real-world projects.
 
-This repository is designed to serve as both a learning roadmap and a practice hub. It contains organized notebooks, implementation examples, detailed notes, and end-to-end projects that demonstrate the concepts and techniques used in modern Machine Learning workflows.
+[![CI](https://github.com/feroz-afm/applied-machine-learning-journey/actions/workflows/ci.yml/badge.svg)](https://github.com/feroz-afm/applied-machine-learning-journey/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4%2B-orange)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-## About
+My structured path through machine learning, following the topics of
+[CampusX](https://www.youtube.com/@campusx-official)'s *100 Days of Machine Learning* series.
+Every section has notes, runnable code, and tests. Where an algorithm is written from scratch, a
+test checks it against scikit-learn, so the maths is verified and not only written down.
 
-The purpose of this repository is to build a strong foundation in Machine Learning by combining theoretical concepts with hands-on practice. Every topic is implemented using Python and industry-standard libraries to develop practical problem-solving skills.
+## Sections
 
-## Learning Objectives
-
-* Build a strong foundation in Machine Learning and Data Science.
-* Understand core statistical and mathematical concepts.
-* Learn through practical implementation and experimentation.
-* Develop reproducible Machine Learning pipelines.
-* Work with real-world datasets and evaluation techniques.
-* Track continuous learning and project progress.
-
-## Repository Contents
-
-* Python for Data Science
-* Statistics and Probability
-* Data Preprocessing
-* Exploratory Data Analysis (EDA)
-* Feature Engineering
-* Supervised Learning
-* Unsupervised Learning
-* Model Evaluation
-* Hyperparameter Tuning
-* Deep Learning with PyTorch
-* End-to-End Machine Learning Projects
-
-## Technologies Used
-
-* Python
-* NumPy
-* Pandas
-* Matplotlib
-* Seaborn
-* Scikit-learn
-* PyTorch
-* Jupyter Notebook
-
-## Repository Structure
-
-```text
-applied-machine-learning-journey
-│
-├── Python
-├── Statistics
-├── Data Preprocessing
-├── Exploratory Data Analysis
-├── Feature Engineering
-├── Supervised Learning
-├── Unsupervised Learning
-├── Model Evaluation
-├── Deep Learning
-├── Projects
-└── Notes
-```
-
-## Goals
-
-This repository focuses on developing practical Machine Learning skills through consistent learning and implementation. The long-term objective is to build complete Machine Learning solutions, from data preprocessing and feature engineering to model development, evaluation, and deployment.
-
-## Future Plans
-
-* Advanced Machine Learning
-* Deep Learning Architectures
-* Natural Language Processing
-* Computer Vision
-* Time Series Forecasting
-* MLOps and Model Deployment
-* Large Language Models (LLMs)
-* Real-world End-to-End Projects
-
-## Contributing
-
-This repository is maintained as part of my continuous learning journey. Suggestions, improvements, and constructive feedback are always welcome.
-
-## Maintainer
-
-**Md Feroz Ahmed**
-
-GitHub: https://github.com/feroz-afm
-
-Repository: https://github.com/feroz-afm/applied-machine-learning-journey
+| # | Section | Inside |
+| --- | --- | --- |
+| 01 | [Python for Data Science](01-python-for-data-science) | Days 1-10: NumPy, pandas, plotting |
+| 02 | [Statistics](02-statistics) | descriptive stats, CLT, confidence intervals, z and permutation tests |
+| 03 | [Data Preprocessing](03-data-preprocessing) | imputation, outliers, `ColumnTransformer` |
+| 04 | [Exploratory Data Analysis](04-exploratory-data-analysis) | summaries and standard EDA plots |
+| 05 | [Feature Engineering](05-feature-engineering) | transforms, binning, polynomial, selection |
+| 06 | [Supervised Learning](06-supervised-learning) | linear/logistic regression and k-NN from scratch, model comparison |
+| 07 | [Unsupervised Learning](07-unsupervised-learning) | k-means and PCA from scratch, DBSCAN |
+| 08 | [Model Evaluation](08-model-evaluation) | metrics from scratch, CV, accuracy paradox |
+| 09 | [Hyperparameter Tuning](09-hyperparameter-tuning) | grid vs random search |
+| 10 | [Deep Learning](10-deep-learning) | perceptron, NumPy MLP with backprop |
+| 11 | [Projects](11-projects) | end-to-end breast cancer diagnosis |
+| | [Notes](Notes) | glossary, interview questions |
