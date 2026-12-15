@@ -14,8 +14,8 @@ def pipeline():
 def run(seed=0):
     X, y = load_breast_cancer(return_X_y=True)
     Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=seed, stratify=y)
-    grid = GridSearchCV(pipeline(), {"svm__C": [0.1, 1, 10, 100], "svm__gamma": [0.001, 0.01, 0.1, 1]},
-                        cv=5).fit(Xtr, ytr)
+    grid_space = {"svm__C": [0.1, 1, 10, 100], "svm__gamma": [0.001, 0.01, 0.1, 1]}
+    grid = GridSearchCV(pipeline(), grid_space, cv=5).fit(Xtr, ytr)
     rand = RandomizedSearchCV(pipeline(), {"svm__C": loguniform(1e-2, 1e3),
                                            "svm__gamma": loguniform(1e-4, 1e0)},
                               n_iter=16, cv=5, random_state=seed).fit(Xtr, ytr)

@@ -32,7 +32,8 @@ def regression_metrics(y_true, y_pred):
     y_true, y_pred = np.asarray(y_true, float), np.asarray(y_pred, float)
     err = y_true - y_pred
     r2 = 1 - np.sum(err**2) / np.sum((y_true - y_true.mean()) ** 2)
-    return {"MAE": float(np.mean(np.abs(err))), "RMSE": float(np.sqrt(np.mean(err**2))), "R2": float(r2)}
+    mae, rmse = float(np.mean(np.abs(err))), float(np.sqrt(np.mean(err**2)))
+    return {"MAE": mae, "RMSE": rmse, "R2": float(r2)}
 
 
 if __name__ == "__main__":
