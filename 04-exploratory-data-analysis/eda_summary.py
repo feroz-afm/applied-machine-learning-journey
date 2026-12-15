@@ -1,5 +1,4 @@
 """A quick, reusable EDA summary for any DataFrame (tested on the Iris data)."""
-import pandas as pd
 from sklearn.datasets import load_iris
 
 

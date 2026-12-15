@@ -5,7 +5,8 @@ def test_eda_summary(load):
     assert info["rows"] == 150 and info["categorical"] == ["species"] and info["missing"] == 0
     top = m.strongest_correlations(df, 1)[0]
     assert {top[0], top[1]} == {"petal length (cm)", "petal width (cm)"} and top[2] > 0.95
-    assert m.class_balance(df["species"]) == {"setosa": 0.333, "versicolor": 0.333, "virginica": 0.333}
+    balance = m.class_balance(df["species"])
+    assert balance == {"setosa": 0.333, "versicolor": 0.333, "virginica": 0.333}
 
 
 def test_eda_plots(load, tmp_path):
