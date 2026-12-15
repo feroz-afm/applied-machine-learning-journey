@@ -7,9 +7,8 @@ from sklearn.impute import SimpleImputer
 def missing_report(df):
     """Count and percentage of missing values per column, worst first."""
     count = df.isna().sum()
-    return pd.DataFrame({"missing": count, "percent": (100 * count / len(df)).round(1)}).sort_values(
-        "missing", ascending=False
-    )
+    report = pd.DataFrame({"missing": count, "percent": (100 * count / len(df)).round(1)})
+    return report.sort_values("missing", ascending=False)
 
 
 def impute_train_test(train, test, strategy="median"):
