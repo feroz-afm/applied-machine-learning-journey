@@ -10,9 +10,14 @@ def kmeans_plus_plus(X, k, rng):
     return np.array(centers)
 
 
-def kmeans(X, k, max_iter=100, seed=0):
-    X = np.asarray(X, float)
+def kmeans(X, k, max_iter=100, seed=0, n_init=10):
+    """Best of n_init runs: one run can get stuck with two centres in the same cluster."""
     rng = np.random.default_rng(seed)
+    runs = [_lloyd(np.asarray(X, float), k, max_iter, rng) for _ in range(n_init)]
+    return min(runs, key=lambda run: run[2])
+
+
+def _lloyd(X, k, max_iter, rng):
     centers = kmeans_plus_plus(X, k, rng)
     for _ in range(max_iter):
         labels = np.argmin(((X[:, None] - centers[None]) ** 2).sum(-1), axis=1)
