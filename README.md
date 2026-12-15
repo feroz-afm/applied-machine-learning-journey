@@ -45,3 +45,27 @@ pip install -r requirements-dev.txt
 python 06-supervised-learning/linear_regression_scratch.py
 pytest -q
 ```
+
+## Tests
+
+`pytest` runs **25 tests** in about ten seconds; GitHub Actions runs them and `ruff` on every
+push.
+
+## Roadmap
+
+- [x] Python, statistics, preprocessing, EDA, feature engineering
+- [x] Supervised and unsupervised learning, evaluation, tuning
+- [x] Neural network basics in NumPy
+- [ ] PyTorch: CNNs for images, training on GPU
+- [ ] More projects: regression on housing prices, NLP text classification
+
+## Author
+
+**Md Feroz Ahmed** — CSE student, Pundra University of Science & Technology, Bogura
+
+[Portfolio](https://feroz-portfolio-h82y.vercel.app/) ·
+[LinkedIn](https://www.linkedin.com/in/md-feroz-ahmed-8126b53aa/) ·
+[Kaggle](https://www.kaggle.com/mdferozahmedafm) ·
+[GitHub](https://github.com/feroz-afm)
+
+Released under the [MIT License](LICENSE).
