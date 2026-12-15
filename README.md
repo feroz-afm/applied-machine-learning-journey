@@ -26,3 +26,22 @@ test checks it against scikit-learn, so the maths is verified and not only writt
 | 10 | [Deep Learning](10-deep-learning) | perceptron, NumPy MLP with backprop |
 | 11 | [Projects](11-projects) | end-to-end breast cancer diagnosis |
 | | [Notes](Notes) | glossary, interview questions |
+
+## Highlights
+
+- **Scratch vs library:** linear regression, logistic regression, k-NN, k-means, PCA, metrics and
+  a two-layer neural network are written in NumPy and tested against scikit-learn.
+- **No leakage:** every preprocessing step is fitted on training data only, inside pipelines.
+- **Honest results:** the k-means and XOR examples show real local minima instead of hiding them.
+- **End-to-end project:** test ROC-AUC 0.986 and malignant recall 0.952 on a held-out split.
+
+## Run it
+
+```bash
+git clone https://github.com/feroz-afm/applied-machine-learning-journey.git
+cd applied-machine-learning-journey
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+python 06-supervised-learning/linear_regression_scratch.py
+pytest -q
+```
